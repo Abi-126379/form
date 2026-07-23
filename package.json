@@ -1,0 +1,47 @@
+# Enquiry Form Backend
+
+Simple Node.js + Express backend for the Enquiry Form frontend.
+Enquiries are validated on the server and saved to `data/enquiries.json` (no database needed).
+
+## Setup
+
+```bash
+npm install
+node server.js
+```
+
+Server runs at: http://localhost:3000
+It also serves the frontend (`public/index.html`), so just open that URL in your browser —
+the form will submit directly to the backend.
+
+## API
+
+### Submit an enquiry
+```
+POST /api/enquiries
+Content-Type: application/json
+
+{
+  "fullName": "Ravi Kumar",
+  "mobile": "9876543210",
+  "email": "ravi@example.com",
+  "subject": "Product query",
+  "message": "I want to know more about your service."
+}
+```
+Returns `201` with the saved enquiry, or `400` with field-level `errors` if validation fails.
+
+### List all enquiries
+```
+GET /api/enquiries
+```
+
+### Delete an enquiry
+```
+DELETE /api/enquiries/:id
+```
+
+## Notes
+- To change the port, set the `PORT` environment variable.
+- Data is stored in `data/enquiries.json` — back this up if you deploy to a server with
+  an ephemeral filesystem (e.g. move to a real database like SQLite/Postgres for production).
